@@ -1,2 +1,25 @@
 @import "tailwindcss";
 
+body {
+  background-color: #fff5df;
+}
+
+.menu-options {
+  @apply px-4 py-2 bg-white rounded-full border-[1.25px];
+}
+.menu-options-selected {
+  @apply  bg-black text-white;
+}
+
+@keyframes marquee {
+  0%   { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
