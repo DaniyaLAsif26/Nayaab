@@ -36,7 +36,7 @@ export default function Footer() {
     ]
 
     return (
-        <div className="bg-black max-h-500 pt-17 px-23 max-[1200px]:px-15 max-[800px]:px-11 max-[780px]:px-21 max-[780px]:pt-0">
+        <div className="bg-black max-h-500 pt-17 px-23 max-[1200px]:px-15 max-[800px]:px-11 max-[780px]:px-17 max-[780px]:pt-0">
             <FooterBox data={footerBox} />
             <div className=" pt-19 text-white grid grid-cols-[auto_auto_auto_auto] pb-30 border-b-2 border-gray-500 max-[1100px]:grid-cols-[auto_auto_auto] max-[780px]:grid-cols-1 max-[780px]:gap-15">
                 <div className="max-w-70 max-[780px]:max-w-[90%]">

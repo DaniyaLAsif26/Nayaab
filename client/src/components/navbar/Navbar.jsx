@@ -11,7 +11,7 @@ export default function Navbar() {
                 <div className="">Gallery</div>
             </div>
             <div className="px-12 cursor-pointer max-[890px]:px-0">
-                <a href="/"><img src={logo} alt="" className='h-12' /></a>
+                <a href="/"><img src={logo} alt="" className='h-12 max-[600px]:h-10' /></a>
             </div>
             <div className="flex justify-between items-center   min-w-70 max-[860px]:hidden">
                 <div className="">Contact Us</div>
@@ -21,10 +21,10 @@ export default function Navbar() {
             {/* side bar */}
             <div className="hidden flex-row gap-3 justify-center items-center max-[860px]:flex">
                 <div className="cursor-pointer p-2 bg-red-500 rounded-full">
-                    <RestaurantIcon style={{ fontSize: "1.7rem", color: "white" }} />
+                    <RestaurantIcon style={{ fontSize: "1.5rem", color: "white" }} />
                 </div>
                 <div className="">
-                    <MenuIcon style={{ fontSize: "2.7rem", color: "red" }} />
+                    <MenuIcon style={{ fontSize: "2.5rem", color: "red" }} />
                 </div>
             </div>
         </nav>
