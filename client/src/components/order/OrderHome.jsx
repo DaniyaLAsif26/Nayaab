@@ -8,7 +8,7 @@ export default function OrderHome() {
             <div className="">
                 <img src={logo} className='h-12 object-contain translate-y-1' />
             </div>
-            <h3 className='font-bold text-[2.5rem] pt-2'>Elevating Your Experience with Our Products and Services</h3>
+            <h3 className='font-bold text-[2.5rem] pt-2 font-3'>Elevating Your Experience with Our Products and Services</h3>
             <p className='text-[1rem] text-[#59391f] max-w-[40%] text-center font-medium'>Fresh ingredients, mouth-watering, and a passion for good food delivering at your door or ready for pick-up</p>
             <div className="py-9 flex justify-center items-center gap-11">
                 <div className="bg-white h-18 w-70 flex justify-center items-center py-3 px-13 rounded-2xl  shadow-[0px_0px_2px_0px_rgba(0,0,0,1)] cursor-pointer hover:-translate-y-0.5 hover:shadow-lg transition duration-500">
