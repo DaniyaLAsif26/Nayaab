@@ -1,6 +1,6 @@
 export default function BlogCard({ data }) {
     return (
-        <div className="flex justify-center items-center flex-row gap-9 pt-6">
+        <div className="flex justify-center items-center flex-row gap-9 pt-6 max-[1169px]:overflow-scroll max-[1169px]:justify-start custom-scrollbar">
             {data.map((item, index) => (
                 <div key={index} className="bg-[#1d1d1d] text-white p-4 max-w-80 box-content rounded-md">
                     <div className="h-60 w-80">

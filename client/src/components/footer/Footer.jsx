@@ -36,10 +36,10 @@ export default function Footer() {
     ]
 
     return (
-        <div className="bg-black max-h-500 pt-17 px-23">
+        <div className="bg-black max-h-500 pt-17 px-23 max-[1200px]:px-15 max-[800px]:px-11 max-[780px]:px-21 max-[780px]:pt-0">
             <FooterBox data={footerBox} />
-            <div className=" pt-19 text-white grid grid-cols-[auto_auto_auto_auto] pb-30 border-b-2 border-gray-500">
-                <div className="max-w-80">
+            <div className=" pt-19 text-white grid grid-cols-[auto_auto_auto_auto] pb-30 border-b-2 border-gray-500 max-[1100px]:grid-cols-[auto_auto_auto] max-[780px]:grid-cols-1 max-[780px]:gap-15">
+                <div className="max-w-70 max-[780px]:max-w-[90%]">
                     <div className="">
                         <img src={logo} className="h-11 object-contain" />
                     </div>
@@ -60,7 +60,7 @@ export default function Footer() {
                 </div>
                 <FooterNavigation head={"Quick Links"} links={links} />
                 <FooterNavigation head={"Other Links"} links={others} />
-                <div className="text-white flex flex-col justify-start">
+                <div className="text-white flex flex-col justify-start max-[1100px]:pt-7">
                     <h3 className="text-[1.75rem] font-semibold mb-6 font-4">Subscribe for updates</h3>
                     <input type="text" placeholder="Enter Email" className="bg-white h-10 w-60 text-black px-4 mb-4" />
                     <button class="bg-red-950 text-red-400 border border-red-400 border-b-4 font-medium overflow-hidden relative px-4 py-2 rounded-md hover:brightness-150 hover:border-t-4 hover:border-b active:opacity-75 outline-none duration-300 group max-w-30">

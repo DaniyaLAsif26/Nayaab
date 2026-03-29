@@ -43,3 +43,29 @@ body {
 .animate-marquee:hover {
   animation-play-state: paused;
 }
+
+/* Chrome, Edge, Safari */
+.custom-scrollbar::-webkit-scrollbar {
+  height: 8px;   
+  width: 8px;    
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #f1f1f1;  
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #a23c03;  
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #7a2d02;  
+}
+
+/* Firefox */
+.custom-scrollbar {
+  overflow: scroll;
+  scrollbar-width: thin;
+  scrollbar-color: #a23c03 #f1f1f1;
+}

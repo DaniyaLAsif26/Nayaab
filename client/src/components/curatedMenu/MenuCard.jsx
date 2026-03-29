@@ -13,7 +13,7 @@ export default function MenuCard({ data }) {
 
     return (
 
-        <div className="flex flex-row pt-7 h-full w-full justify-center gap-8 px-15 mb-18 ">
+        <div className="flex flex-row pt-7 h-full w-full justify-center gap-8 px-15 mb-18 max-[700px]:flex-col max-[700px]:items-center">
             {data.map((item, index) =>
                 <div className={`min-h-130 w-105 rounded-4xl border-2 pb-2 ${colors[index % colors.length]}`} key={index}>
                     <div className="flex justify-start items-start h-84 ">
