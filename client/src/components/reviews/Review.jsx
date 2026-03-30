@@ -26,8 +26,8 @@ const reviews =[
                 <div className="h-26 w-26 translate-y-1.5">
                     <img src={heart} alt="" />
                 </div>
-                <h2 className="text-[2.7rem] font-bold font-3">What Our Guests Say</h2>
-                <p className="max-w-[70%] text-center text-[1.05rem] font-semibold pt-2 pb-4">Loved for its authentic taste and quick service, Nayaab Hotel continues to win hearts with every visit. Here’s what our customers have to say.</p>
+                <h2 className="text-center text-[2.7rem] font-bold font-2">What Our Guests Say</h2>
+                <p className="font-3 max-w-[70%] text-center text-[1.05rem] font-semibold pt-2 pb-4">Loved for its authentic taste and quick service, Nayaab Hotel continues to win hearts with every visit. Here’s what our customers have to say.</p>
             </div>
             <Reviewcard data={reviews} />
         </div>
