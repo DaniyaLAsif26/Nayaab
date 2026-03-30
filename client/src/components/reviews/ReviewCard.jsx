@@ -25,16 +25,16 @@ export default function Reviewcard({ data }) {
               <div>
                 <img src={star} className='h-6' />
               </div>
-              <h5 className='text-[1.69rem] mt-4 text-[#56132a] font-semibold font-1'>{item.head}</h5>
-              <p className='pt-2 text-[1.05rem] text-[#74394d] font-5'>{item.bio}</p>
+              <h5 className='text-[1.5rem] mt-4 text-[#56132a] font-semibold font-4'>{item.head}</h5>
+              <p className='pt-2 text-[1.05rem] text-[#74394d] font-3'>{item.bio}</p>
             </div>
             <div className="flex justify-start items-center gap-1">
               <div>
                 <AccountCircleIcon sx={{ fontSize: '2.7rem' }} />
               </div>
               <div>
-                <div className="text-[1.11rem] font-semibold">Daniyal Asif</div>
-                <div className="text-[0.85rem] font-medium">@daniyalasif</div>
+                <div className="text-[1.11rem] font-semibold font-1">Daniyal Asif</div>
+                <div className="text-[0.85rem] font-medium font-1">@daniyalasif</div>
               </div>
             </div>
           </div>
