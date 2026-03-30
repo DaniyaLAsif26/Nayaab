@@ -37,8 +37,8 @@ export default function CuratedMenu() {
                 <img src={biryani} alt="biryani" className='h-30 translate-y-1.5' />
             </div>
             <div className="flex flex-col px-3 items-center justify-center">
-            <h1 className='font-bold text-[2.7rem] font-1 text-center'>Our Curated Menu</h1>
-            <p className='font-semibold text-[1.05rem] pb-4 max-w-[85%] text-center'>At Nayaab Hotel, our curated Hyderabadi menu celebrates authentic flavors and rich traditions, served from breakfast to dinner.</p>
+            <h1 className='font-bold text-[2.7rem] font-4 text-center'>Our Curated Menu</h1>
+            <p className='font-medium text-[1.05rem] pb-4 max-w-[85%] text-center'>At Nayaab Hotel, our curated Hyderabadi menu celebrates authentic flavors and rich traditions, served from breakfast to dinner.</p>
             </div>
             <div className="flex gap-[1.85rem] font-semibold mt-2 p-2 px-3 text-[1.1rem] bg-[#ffd791] rounded-full">
                 {menuOpt.map((item, index) =>
