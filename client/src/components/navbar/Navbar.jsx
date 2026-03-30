@@ -28,10 +28,5 @@ export default function Navbar() {
                 </div>
             </div>
         </nav>
-        // <nav className=' h-15 w-full bg-black flex  items-center justify-center py-2 border-b-2 border-b-gray-500 fixed top-0  left-0 right-0 z-10'>
-        //     <div className="px-12 cursor-pointer max-[890px]:px-0">
-        //         <a href="/"><img src={logo} alt="" className='h-12' /></a>
-        //     </div>
-        // </nav>
     )
 }

@@ -65,7 +65,6 @@ body {
 
 /* Firefox */
 .custom-scrollbar {
-  overflow: scroll;
   scrollbar-width: thin;
   scrollbar-color: #a23c03 #f1f1f1;
 }
