@@ -20,8 +20,8 @@ export default function MenuCard({ data }) {
                         <img src={item.img} className="h-full w-full object-cover rounded-t-4xl border-b-2" />
                     </div>
                     <div className={`${textColors[index % textColors.length]}`}>
-                    <h3 className="font-semibold text-center pt-2 pb-1 text-[1.69rem] font-1">{item.dish}</h3>
-                    <p className="px-4 font-medium font-4">{item.bio}</p>
+                    <h3 className="font-bold text-center pt-2 pb-1 text-[1.69rem] font-3">{item.dish}</h3>
+                    <p className="px-4 font-medium font-3">{item.bio}</p>
                     </div>
                 </div>
             )}

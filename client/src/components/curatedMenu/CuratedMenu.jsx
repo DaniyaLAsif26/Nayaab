@@ -46,7 +46,7 @@ export default function CuratedMenu() {
                         <div
                             key={index}
                             onClick={() => setSelected(item)}
-                            className={`menu-options cursor-pointer ${selected === item ? "menu-options-selected" : ""}`}
+                            className={`font-1 menu-options cursor-pointer ${selected === item ? "menu-options-selected" : ""}`}
                         >
                             {item}
                         </div>
