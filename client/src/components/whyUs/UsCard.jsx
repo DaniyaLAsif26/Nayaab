@@ -10,8 +10,8 @@ export default function UsCard({data}){
                         <div className="h-7 w-9 ">
                             <img src={item.svg} className="h-full w-full" />
                         </div>
-                        <h3 className={`font-bold text-[2.25rem] max-w-[90%] ${item.text} font-1 max-[800px]:max-w-full max-[800px]:text-center`}>{item.head}</h3>
-                        <p className={`max-w-[80%] text-[1.05rem] font-medium pt-5 ${item.bioText} font-4 max-[800px]:pt-1 [800px]:text-center`}>{item.bio}</p>
+                        <h3 className={`font-bold text-[2.25rem] max-w-[90%] ${item.text} font-4 max-[800px]:max-w-full max-[800px]:text-center`}>{item.head}</h3>
+                        <p className={`max-w-[80%] text-[1.05rem] font-medium pt-5 ${item.bioText} font-3 max-[800px]:pt-1 [800px]:text-center`}>{item.bio}</p>
                     </div>
                 </div>
         ))}
