@@ -58,14 +58,14 @@ export default function HeroSection() {
             </div> */}
 
             <div className="h-full w-full pt-6 pb-11 flex flex-col justify-start items-center mb-100 relative">
-                <div className="absolute top-0 h-120 w-[80%] m-auto z-20 flex justify-center items-center">
+                <div className="absolute top-0 h-117 w-[80%] m-auto z-20 flex justify-center items-center max-[860px]:h-100 max-[560px]:h-80">
 
                     <div className="h-full w-full relative bg-black z-20 flex justify-center items-center overflow-hidden rounded-4xl">
 
                         <iframe
                             key={key}
                             ref={iframeRef}
-                            width="70%"
+                            width="100%"
                             height="100%"
                             src="https://www.youtube.com/embed/dGO6I-c0pZ8?si=S6oaZ06vIgUlW-7U&controls=0&showinfo=0&rel=0&modestbranding=1&iv_load_policy=3&mute=1&start=0&end=40&enablejsapi=1"
                             title="YouTube video player"
@@ -94,7 +94,7 @@ export default function HeroSection() {
                     {/* Play/Pause Button */}
                     <div
                         onClick={handleToggle}
-                        className="absolute -bottom-1.5 -left-3 z-30 h-23 w-23 rounded-full cursor-pointer group bg-[#fff5df]"
+                        className="absolute -bottom-1.5 -left-3 z-30 h-23 w-23 rounded-full cursor-pointer group bg-[#fff5df] max-[850px]:h-19 max-[850px]:w-19 max-[550px]:h-15 max-[550px]:w-15"
                     >
                         <svg
                             viewBox="0 0 100 100"
