@@ -57,7 +57,7 @@ export default function HeroSection() {
                 <OrangeBtn data={heroBtn} />
             </div> */}
 
-            <div className="h-full w-full pt-6 pb-11 flex flex-col justify-start items-center mb-100 relative">
+            <div className="h-full w-full pt-6 pb-11 flex flex-col justify-start items-center mb-100 max-[860px]:mb-85 max-[560px]:mb-59 relative">
                 <div className="absolute top-0 h-117 w-[80%] m-auto z-20 flex justify-center items-center max-[860px]:h-100 max-[560px]:h-80">
 
                     <div className="h-full w-full relative bg-black z-20 flex justify-center items-center overflow-hidden rounded-4xl">
