@@ -11,11 +11,11 @@ export default function OrderHome() {
             <h3 className='font-bold text-[2.5rem] pt-2 font-2 text-center max-[1226px]:max-w-180 px-4 max-[700px]:text-[2.3rem]'>Elevating Your Experience with Our Products and Services</h3>
             <p className='font-3 text-[1rem] text-[#59391f] max-w-[70%] text-center font-medium'>Fresh ingredients, mouth-watering, and a passion for good food delivering at your door or ready for pick-up</p>
             <div className="py-9 flex justify-center items-center gap-11 max-[630px]:flex-col max-[630px]:gap-5">
-                <div className="bg-white h-18 w-70 flex justify-center items-center py-3 px-13 rounded-2xl  shadow-[0px_0px_2px_0px_rgba(0,0,0,1)] cursor-pointer hover:-translate-y-0.5 hover:shadow-lg transition duration-500">
-                    <img src={zomato} className='h-15 object-contain' />
+                <div className="bg-white h-18 w-70 flex justify-center items-center py-3 px-13 rounded-2xl  shadow-[0px_0px_2px_0px_rgba(0,0,0,1)] cursor-pointer hover:-translate-y-0.5 hover:shadow-lg transition duration-500 max-[360px]:w-50">
+                    <img src={zomato} className='h-15 object-contain  max-[450px]:h-7' />
                 </div>
-                <div className="bg-white h-18 w-70 flex justify-center items-center py-3 px-13 rounded-2xl shadow-[0px_0.0px_2px_0px_rgba(0,0,0,1)] cursor-pointer hover:-translate-y-0.5 hover:shadow-lg transition duration-500">
-                    <img src={swiggy} className='h-15 object-contain' />
+                <div className="bg-white h-18 w-70 flex justify-center items-center py-3 px-13 rounded-2xl shadow-[0px_0.0px_2px_0px_rgba(0,0,0,1)] cursor-pointer hover:-translate-y-0.5 hover:shadow-lg transition duration-500 max-[360px]:w-50">
+                    <img src={swiggy} className='h-15 object-contain max-[450px]:h-11' />
                 </div>
             </div>
         </div>

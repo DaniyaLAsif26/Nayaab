@@ -40,13 +40,13 @@ export default function CuratedMenu() {
             <h1 className='font-bold text-[2.7rem] font-2 text-center max-[700px]:text-[2.5rem]'>Our Curated Menu</h1>
             <p className='font-3 font-medium text-[1.05rem] pb-4 max-w-[85%] text-center max-[700px]:text-[1rem]'>At Nayaab Hotel, our curated Hyderabadi menu celebrates authentic flavors and rich traditions, served from breakfast to dinner.</p>
             </div>
-            <div className="flex gap-[1.85rem] font-semibold mt-2 p-2 px-3 text-[1.1rem] bg-[#ffd791] rounded-full">
+            <div className="flex gap-[1.85rem] font-semibold mt-2 p-2 px-3 text-[1.1rem] bg-[#ffd791] rounded-full max-[500px]:text-[1rem] max-[400px]:gap-4 max-[330px]:gap-2 max-[318px]:text-[0.8rem]">
                 {menuOpt.map((item, index) =>
                     <>
                         <div
                             key={index}
                             onClick={() => setSelected(item)}
-                            className={`font-1 menu-options cursor-pointer ${selected === item ? "menu-options-selected" : ""}`}
+                            className={`menu-options cursor-pointer ${selected === item ? "menu-options-selected" : ""}`}
                         >
                             {item}
                         </div>
