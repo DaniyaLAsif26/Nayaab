@@ -12,7 +12,7 @@ export default function Footer() {
     const footerBox = [
         { head: "Call Us On:", bio: "7382049545" },
         { head: "Open Hours:", bio: "5AM - 11PM" },
-        { head: "Instagram", bio: "daniyal@26", link: "" },
+        { head: "Instagram", bio: "hotel_nayaab", link: "https://www.instagram.com/hotel_nayaab/" },
     ]
 
     const links = [
@@ -48,7 +48,7 @@ export default function Footer() {
                         Every Bite, A Timeless Experience</p>
                     <div className="flex justify-start items-center gap-3 py-4">
                         <div className="bg-[#1d1d1d] w-max p-3 rounded-full">
-                            <InstagramIcon style={{ color: "red", fontSize: '1.75rem' }} />
+                            <InstagramIcon style={{ color: "red", fontSize: '1.75rem' }} onClick={() => "https://www.instagram.com/hotel_nayaab/" && window.open("https://www.instagram.com/hotel_nayaab/", "_blank")}/>
                         </div>
                         <div className="bg-[#1d1d1d] w-max p-3 rounded-full">
                             <FacebookIcon style={{ color: "red", fontSize: '1.75rem' }} />
