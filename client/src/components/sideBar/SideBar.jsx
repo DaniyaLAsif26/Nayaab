@@ -41,7 +41,7 @@ export default function SideBar({ open, setOpen }) {
 
             {/* Sidebar Panel */}
             <div
-                className={`fixed top-0 right-0 h-full w-[45%] max-[400px]:w-64 z-50  bg-gray-900
+                className={`fixed top-0 right-0 h-full w-[50%] max-[650px]:w-[60%] max-[500px]:w-[70%] max-[419px]:w-full z-50  bg-gray-900
           flex flex-col shadow-2xl
           transition-transform duration-300 ease-in-out
           ${open ? 'translate-x-0' : 'translate-x-full'}`}
@@ -49,13 +49,15 @@ export default function SideBar({ open, setOpen }) {
                 {/* Header */}
                 <div className="flex items-center justify-between px-6 py-5 border-b border-amber-200">
                     <span className="text-lg font-bold tracking-wide text-gray-800">
-                        <img src={logo} alt="Logo" className="h-12" />
+                        <img src={logo} alt="Logo" className="h-11 max-[500px]:h-10" />
                     </span>
                     <button
                         onClick={() => setOpen(false)}
                         className="p-1.5 rounded-full hover:bg-amber-100 transition-colors duration-200 text-gray-600"
                     >
-                        <CloseIcon fontSize="medium"  sx={{ color: "white" }} />
+                        <CloseIcon fontSize="medium"  sx={{ color: "white"  }} 
+     
+                        />
                     </button>
                 </div>
 
