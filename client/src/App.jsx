@@ -6,12 +6,14 @@ import Reviews from "./components/reviews/Review"
 import Blogs from "./components/blogs/Blogs"
 import OrderHome from "./components/order/OrderHome"
 import Footer from "./components/footer/Footer"
+import TodaySpecial from "./components/special/TodaySpecial"
 
 function App() {
   return (
     <>
       <Navbar />
       <HeroSection />
+      <TodaySpecial />
       <CuratedMenu />
       <WhyUs />
       <Reviews />
