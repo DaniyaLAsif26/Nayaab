@@ -11,7 +11,7 @@ export default function UsCard({data}){
                             <img src={item.svg} className="h-full w-full" />
                         </div>
                         <h3 className={`font-bold text-[2.25rem] max-w-[90%] ${item.text} font-4 max-[800px]:max-w-full max-[800px]:text-center max-[700px]:text-[2rem] max-[500px]:text-[1.75rem]`}>{item.head}</h3>
-                        <p className={`max-w-[80%] text-[1.05rem] font-medium pt-5 ${item.bioText} font-3 max-[800px]:pt-1 [800px]:text-center max-[500px]:text-[1rem]`}>{item.bio}</p>
+                        <p className={`max-w-[80%] text-[1.05rem] font-medium pt-5 ${item.bioText} font-3 max-[800px]:pt-1 [800px]:text-center max-[500px]:text-[0.9rem]`}>{item.bio}</p>
                     </div>
                 </div>
         ))}

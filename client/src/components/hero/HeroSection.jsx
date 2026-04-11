@@ -47,7 +47,7 @@ export default function HeroSection() {
 
     return (
         <div className="flex justify-center items-center px-2 pt-23 flex-col">
-            <h1 className="font-2 font-bold text-[3.25rem] max-w-[50%] text-center leading-[1.05] max-[785px]:max-w-[70%] max-[570px]:max-w-[90%] max-[700px]:text-[3rem]">
+            <h1 className="font-2 font-bold text-[3.25rem] max-w-[50%] text-center leading-[1.05] max-[785px]:max-w-[70%] max-[570px]:max-w-[90%] max-[700px]:text-[3rem] max-[500px]:text-[2.69rem]">
                 Savor the taste of Perfection
             </h1>
             <p className="font-semibold text-[1.15rem] pt-3 text-center px-4 font-3 pb-7 -translate-y-1.5 max-[700px]:text-[1.05rem]">
