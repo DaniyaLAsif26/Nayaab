@@ -26,7 +26,7 @@ export default function Reviewcard({ data }) {
                 <img src={star} className='h-6 max-[520px]:h-5' />
               </div>
               <h5 className='text-[1.5rem] mt-4 text-[#56132a] font-semibold font-4 max-[520px]:text-[1.25rem]'>{item.head}</h5>
-              <p className='pt-2 text-[1.05rem] text-[#74394d] font-3 max-[520px]:text-[0.9rem]'>{item.bio}</p>
+              <p className='pt-2 text-[1.05rem] text-[#74394d] font-3 max-[520px]:text-[0.95rem]'>{item.bio}</p>
             </div>
             <div className="flex justify-start items-center gap-1">
               <div>

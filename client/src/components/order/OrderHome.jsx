@@ -9,7 +9,7 @@ export default function OrderHome() {
                 <img src={logo} className='h-12 object-contain translate-y-1' />
             </div>
             <h3 className='font-bold text-[2.5rem] pt-2 font-2 text-center max-[1226px]:max-w-180 px-4 max-[700px]:text-[2.3rem] max-[500px]:text-[2.05rem]'>Elevating Your Experience with Our Products and Services</h3>
-            <p className='font-3 text-[1rem] text-[#59391f] max-w-[70%] text-center font-medium max-[500px]:text-[0.9rem]'>Fresh ingredients, mouth-watering, and a passion for good food delivering at your door or ready for pick-up</p>
+            <p className='font-3 text-[1rem] text-[#59391f] max-w-[70%] text-center font-medium max-[500px]:text-[0.92rem]'>Fresh ingredients, mouth-watering, and a passion for good food delivering at your door or ready for pick-up</p>
             <div className="py-9 flex justify-center items-center gap-11 max-[630px]:flex-col max-[630px]:gap-5">
                 <a href="https://www.zomato.com/hyderabad/hotel-nayaab-since-1986-charminar"
                     target="_blank"

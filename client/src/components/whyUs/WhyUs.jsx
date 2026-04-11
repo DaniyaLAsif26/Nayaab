@@ -17,7 +17,7 @@ const whyUs =[
     return (
         <div className="flex justify-center items-center flex-col ">
             <h3 className="px-3 text-center font-bold text-[2.7rem] font-2 max-[700px]:text-[2.5rem] max-[500px]:text-[2.25rem]">Why Dine with Us?</h3>
-            <p className="font-3 font-medium text-[1.05rem] px-9 text-center max-[700px]:text-[1rem] max-[500px]:text-[0.85rem]">Hotel Nayaab is a famous Old City spot known for authentic Hyderabadi food and its iconic breakfast culture near Charminar.</p>
+            <p className="font-3 font-medium text-[1.05rem] px-9 text-center max-[700px]:text-[1rem] max-[500px]:text-[0.95rem]">Hotel Nayaab is a famous Old City spot known for authentic Hyderabadi food and its iconic breakfast culture near Charminar.</p>
             <div className="bg-[#ffeef3] w-full flex justify-center items-center flex-col mt-10 py-10 gap-9">
                 <UsCard data={whyUs}/>
             </div>
