@@ -6,7 +6,7 @@ const ClockIcon = () => (
 );
 
 const TimeChip = ({ label, time }) => (
-    <div className="flex items-center gap-2.5 flex-1 px-3.5 py-3 rounded-2xl border border-red-100 bg-[#fdf5e8]">
+    <div className="flex items-center gap-2.5 flex-1 px-3.5 py-3 rounded-2xl border border-red-100 bg-[#f5f5f5]">
         <div className="flex items-center justify-center w-8 h-8 rounded-full bg-[#c8191a] shrink-0">
             <ClockIcon />
         </div>
@@ -20,9 +20,9 @@ const TimeChip = ({ label, time }) => (
 export default function TodaySpecial() {
     return (
         <section
-            className="relative overflow-hidden bg-[#fff8e9] py-13 max-[800px]:px-5 max-[369px]:px-2"
+            className="relative overflow-hidden bg-white py-14 max-[800px]:px-5 max-[369px]:px-2"
         >
-            {/* Header — centered on both */}
+            {/* Header */}
             <div className="flex flex-col justify-center items-center mb-8">
                 <div className="flex items-center gap-3 mb-3">
                     <span className="block h-px w-8 bg-[#c8191a] opacity-50" />
@@ -38,7 +38,7 @@ export default function TodaySpecial() {
             <div className="max-w-5xl mx-auto">
                 <div className="flex flex-row items-center gap-16 max-[800px]:flex-col max-[800px]:gap-8 px-12 max-[440px]:px-4">
 
-                    {/* LEFT: Text */}
+                    {/* LEFT */}
                     <div className="flex-1 min-w-0">
 
                         <h3 className="font-[Playfair_Display] font-bold text-[#2a2a2a] text-2xl mb-3">
@@ -81,12 +81,12 @@ export default function TodaySpecial() {
                         </div>
                     </div>
 
-                    {/* RIGHT: Card — full width on mobile, fixed on desktop */}
-                    <div className="w-85 max-[800px]:w-126 max-[600px]:w-full shrink-0">
+                    {/* RIGHT: Card */}
+                    <div className="w-85 max-[800px]:w-125 max-[600px]:w-full shrink-0">
                         <div className="relative">
                             <div className="absolute -top-5 -right-5 w-72 h-72 rounded-full bg-red-100/40 -z-10 max-[800px]:hidden" />
 
-                            <div className="overflow-hidden bg-white"
+                            <div className="overflow-hidden bg-[#f9f9f9]"
                                 style={{ borderRadius: 24, boxShadow: '0 16px 56px rgba(0,0,0,.12), 0 2px 8px rgba(200,25,26,.1)' }}>
 
                                 <div className="relative">
