@@ -54,7 +54,7 @@ export default function CuratedMenu() {
 
 
     return (
-        <div className="pt-9 flex justify-center items-center flex-col">
+        <div className="pt-15 flex justify-center items-center flex-col">
             <div className="">
                 <img src={biryani} alt="biryani" className='h-30 translate-y-1.5 max-[860px]:h-27 max-[560px]:h-25' />
             </div>

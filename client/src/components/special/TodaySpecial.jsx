@@ -20,7 +20,7 @@ const TimeChip = ({ label, time }) => (
 export default function TodaySpecial() {
     return (
         <section
-            className="relative overflow-hidden bg-[#fff5df] py-18 pb-12 max-[800px]:px-5 max-[369px]:px-2"
+            className="relative overflow-hidden bg-[#fff8e9] py-13 max-[800px]:px-5 max-[369px]:px-2"
         >
             {/* Header — centered on both */}
             <div className="flex flex-col justify-center items-center mb-8">
