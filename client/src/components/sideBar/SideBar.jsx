@@ -1,89 +1,48 @@
-import CloseIcon from '@mui/icons-material/Close';
-import RestaurantMenuIcon from '@mui/icons-material/RestaurantMenu';
-import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
-import CollectionsIcon from '@mui/icons-material/Collections';
-import PhoneOutlinedIcon from '@mui/icons-material/PhoneOutlined';
-import ArticleOutlinedIcon from '@mui/icons-material/ArticleOutlined';
-import RateReviewOutlinedIcon from '@mui/icons-material/RateReviewOutlined';
 import { useEffect } from 'react';
+import CloseIcon from '@mui/icons-material/Close';
+import LocationOnIcon from '@mui/icons-material/LocationOn';
+import logo from '../../assets/red.png';
 
-import logo from '../../assets/gradient-2.png';
-
-const navLinks = [
-    { label: 'Menu', icon: <RestaurantMenuIcon fontSize="small" /> },
-    { label: 'About Us', icon: <InfoOutlinedIcon fontSize="small" /> },
-    { label: 'Gallery', icon: <CollectionsIcon fontSize="small" /> },
-    { label: 'Contact Us', icon: <PhoneOutlinedIcon fontSize="small" /> },
-    { label: 'Blogs', icon: <ArticleOutlinedIcon fontSize="small" /> },
-    { label: 'Feedback', icon: <RateReviewOutlinedIcon fontSize="small" /> },
-];
-
-export default function SideBar({ open, setOpen }) {
-
-    // Lock body scroll when sidebar is open
+export default function SideBar({ open, setOpen, links, mapsUrl }) {
+    // Lock body scroll while the panel is open
     useEffect(() => {
-        if (open) {
-            document.body.style.overflow = 'hidden';
-        } else {
-            document.body.style.overflow = '';
-        }
+        document.body.style.overflow = open ? 'hidden' : '';
         return () => { document.body.style.overflow = ''; };
     }, [open]);
 
+    const close = () => setOpen(false);
+
     return (
         <>
-            {/* Backdrop */}
             <div
-                onClick={() => setOpen(false)}
-                className={`fixed inset-0 z-40 bg-black/40 backdrop-blur-sm transition-opacity duration-300
-          ${open ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}
+                onClick={close}
+                className={`fixed inset-0 z-40 bg-ink/40 backdrop-blur-sm transition-opacity duration-300 ${open ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
             />
 
-            {/* Sidebar Panel */}
-            <div
-                className={`fixed top-0 right-0 h-full w-[50%] max-[650px]:w-[60%] max-[500px]:w-[70%] max-[419px]:w-full z-50  bg-gray-900
-          flex flex-col shadow-2xl
-          transition-transform duration-300 ease-in-out
-          ${open ? 'translate-x-0' : 'translate-x-full'}`}
-            >
-                {/* Header */}
-                <div className="flex items-center justify-between px-6 py-5 border-b border-amber-200">
-                    <span className="text-lg font-bold tracking-wide text-gray-800">
-                        <img src={logo} alt="Logo" className="h-11 max-[500px]:h-10" />
-                    </span>
-                    <button
-                        onClick={() => setOpen(false)}
-                        className="p-1.5 rounded-full hover:bg-amber-100 transition-colors duration-200 text-gray-600"
-                    >
-                        <CloseIcon fontSize="medium"  sx={{ color: "white"  }} 
-     
-                        />
+            <aside className={`fixed top-0 right-0 z-50 flex h-dvh w-full max-w-xs flex-col bg-cream shadow-2xl transition-transform duration-300 ${open ? 'translate-x-0' : 'translate-x-full'}`}>
+                <div className="flex items-center justify-between border-b border-dashed border-ink/30 px-6 py-5">
+                    <img src={logo} alt="Nayaab Hotel" className="h-9" />
+                    <button onClick={close} aria-label="Close menu" className="grid h-9 w-9 place-items-center rounded-full border border-ink cursor-pointer">
+                        <CloseIcon fontSize="small" />
                     </button>
                 </div>
 
-                {/* Links */}
-                <nav className="flex flex-col px-4 py-6 gap-1 text-[1.1rem] font-bold">
-                    {navLinks.map(({ label, icon }) => (
-                        <a
-                            key={label}
-                            href="#"
-                            onClick={() => setOpen(false)}
-                            className="flex items-center gap-5.5 px-4 py-3 rounded-xl text-white font-semibold
-                hover:bg-amber-100 hover:text-red-500 transition-all duration-200 group"
-                        >
-                            <span className="text-red-400 group-hover:text-red-500 transition-colors duration-200">
-                                {icon}
-                            </span>
+                <nav className="flex flex-col gap-1 p-4 font-display text-lg font-medium">
+                    {links.map(({ label, href, icon }) => (
+                        <a key={label} href={href} onClick={close} className="flex items-center gap-4 rounded-xl px-4 py-3 hover:bg-brand/10 hover:text-brand transition-colors">
+                            <span className="text-brand">{icon}</span>
                             {label}
                         </a>
                     ))}
                 </nav>
 
-                {/* Footer */}
-                <div className="mt-auto px-6 py-5 border-t border-amber-200 text-[0.9rem] text-gray-400 text-center">
-                    © 2026 Nayaab Hotel
+                <div className="mt-auto p-6">
+                    <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="btn w-full bg-ink [--btn-shadow:#000]">
+                        See Location <LocationOnIcon sx={{ fontSize: 18 }} />
+                    </a>
+                    <p className="mt-5 text-center text-sm text-ink/60">© 2026 Nayaab Hotel</p>
                 </div>
-            </div>
+            </aside>
         </>
     );
 }

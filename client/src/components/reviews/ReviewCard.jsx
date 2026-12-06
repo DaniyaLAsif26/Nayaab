@@ -1,43 +1,31 @@
 import star from '../../assets/5star.png'
-import AccountCircleIcon from '@mui/icons-material/AccountCircle';
+import AccountCircleIcon from '@mui/icons-material/AccountCircle'
 
-export default function Reviewcard({ data }) {
+const colors = ['bg-[#ffe9cc]', 'bg-[#fbc9da]', 'bg-[#fee0ca]', 'bg-[#ead6ff]']
 
-  const colors = [
-    'bg-[#fbc9da]',
-    'bg-[#ffecd0]',
-    'bg-[#fee0ca]',
-    'bg-[#ead6ff]',
-  ]
-
-  // Duplicate data so the loop is seamless
-  const doubled = [...data, ...data];
+export default function ReviewCard({ data }) {
+  // Render the list twice so the marquee loops seamlessly
+  const doubled = [...data, ...data]
 
   return (
-    <div className="pt-7 pb-9 overflow-hidden w-full">
-      <div className="flex flex-row gap-4 w-max animate-marquee hover:[animation-play-state:paused]">
-        {doubled.map((item, index) => (
-          <div
-            key={index}
-            className={`w-90 p-6 px-8 min-h-80 rounded-4xl flex flex-col max-[500px]:w-80 ${colors[index % colors.length]}`}
+    <div className="mt-10 overflow-hidden pb-3">
+      <div className="flex w-max gap-5 pr-5 animate-marquee">
+        {doubled.map((item, i) => (
+          <article
+            key={i}
+            className={`flex h-72 w-72 flex-col rounded-3xl p-6 transition-shadow hover:shadow-[0_8px_0_#7a3410] sm:h-80 sm:w-88 ${colors[i % colors.length]}`}
           >
-            <div className="flex-5">
-              <div>
-                <img src={star} className='h-6 max-[520px]:h-5' />
-              </div>
-              <h5 className='text-[1.5rem] mt-4 text-[#56132a] font-semibold font-4 max-[520px]:text-[1.25rem]'>{item.head}</h5>
-              <p className='pt-2 text-[1.05rem] text-[#74394d] font-3 max-[520px]:text-[0.95rem]'>{item.bio}</p>
-            </div>
-            <div className="flex justify-start items-center gap-1">
-              <div>
-                <AccountCircleIcon sx={{ fontSize: '2.7rem' }} />
-              </div>
-              <div>
-                <div className="text-[1.07rem] font-semibold font-1">Daniyal Asif</div>
-                <div className="text-[0.85rem] font-medium font-1">@daniyalasif</div>
+            <img src={star} alt="5 stars" className="h-4 w-fit" />
+            <h3 className="mt-5 font-display text-xl font-medium sm:text-2xl">{item.head}</h3>
+            <p className="mt-2 text-sm text-ink/80 sm:text-base">{item.bio}</p>
+            <div className="mt-auto flex items-center gap-2">
+              <AccountCircleIcon sx={{ fontSize: '2.5rem' }} />
+              <div className="leading-tight">
+                <div className="text-sm font-semibold">{item.name}</div>
+                <div className="text-xs text-ink/70">{item.handle}</div>
               </div>
             </div>
-          </div>
+          </article>
         ))}
       </div>
     </div>

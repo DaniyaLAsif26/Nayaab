@@ -1,15 +1,17 @@
 export default function BlogCard({ data }) {
     return (
-        <div className="flex justify-center items-center flex-row gap-9 pt-6 max-[1169px]:overflow-scroll max-[1169px]:justify-start custom-scrollbar">
-            {data.map((item, index) => (
-                <div key={index} className="bg-[#1d1d1d] text-white p-4 max-w-80 box-content rounded-md">
-                    <div className="h-60 w-80">
-                        <img src={item.img} className="h-full w-full object-cover rounded-md" />
+        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {data.map(item => (
+                <article key={item.head} className="group flex flex-col overflow-hidden rounded-2xl border border-ink/70 bg-white">
+                    <div className="aspect-[4/3] overflow-hidden border-b border-ink/70">
+                        <img src={item.img} alt="" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
                     </div>
-                    <div className="pt-2 text-[0.85rem] text-gray-300 px-1 pb-4">{item.date}</div>
-                    <h3 className="text-[1.5rem] font-semibold min-h-35 max-h-37 px-1.5 font-4 max-[500px]:text-[1.35rem]">{item.head}</h3>
-                    <div className="text-[0.85rem] decoration-current text-[#ff505f] underline">Read More</div>
-                </div>
+                    <div className="flex flex-1 flex-col p-5">
+                        <time className="text-xs text-ink/60">{item.date}</time>
+                        <h3 className="mt-2 mb-4 font-display text-xl font-medium leading-snug">{item.head}</h3>
+                        <a href="#" className="mt-auto text-sm font-semibold text-brand underline underline-offset-4">Read More</a>
+                    </div>
+                </article>
             ))}
         </div>
     )

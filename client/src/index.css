@@ -1,43 +1,56 @@
-@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&family=Fredoka:wght@300..700&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
-
-
-
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Plus+Jakarta+Sans:wght@400..700&display=swap');
 @import "tailwindcss";
 
-@theme{
---font-1: 'Baloo 2', cursive;
---font-2: 'Fredoka', cursive;
---font-3: 'Nunito', sans-serif;
---font-4: 'Plus Jakarta Sans', sans-serif;
+@theme {
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+  --font-display: 'Fredoka', sans-serif;
+  --color-cream: #fff7ec;
+  --color-ink: #241306;
+  --color-brand: #ff6b0a;
+  --color-brand-dark: #a8430a;
 }
 
-body {
-  background-color: #fff5df;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream text-ink font-sans antialiased;
+  }
+
+  section[id] {
+    scroll-margin-top: 6rem;
+  }
 }
 
-.menu-options {
-  @apply px-4 py-2 bg-white rounded-full border-[1.25px];
-}
+@layer components {
+  /* Pill button with a solid "pressed" shadow; set --btn-shadow to tint it */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-display font-medium text-white transition-all hover:translate-y-0.5 cursor-pointer;
+    box-shadow: 0 4px 0 var(--btn-shadow, var(--color-brand-dark));
+  }
 
-.menu-options-selected {
-  @apply bg-black text-white;
+  .btn:hover {
+    box-shadow: 0 2px 0 var(--btn-shadow, var(--color-brand-dark));
+  }
+
+  .section-title {
+    @apply font-display font-bold text-4xl sm:text-5xl text-center;
+  }
+
+  .section-text {
+    @apply max-w-2xl mx-auto text-center text-sm sm:text-base text-ink/80 mt-3 px-4;
+  }
 }
 
 @keyframes marquee {
-  0% {
-    transform: translateX(0%);
-  }
-
-  100% {
-    transform: translateX(-50%);
-  }
+  to { transform: translateX(-50%); }
 }
 
-@keyframes spinSlow {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
 
 .animate-marquee {
   animation: marquee 40s linear infinite;
@@ -47,27 +60,6 @@ body {
   animation-play-state: paused;
 }
 
-/* Chrome, Edge, Safari */
-.custom-scrollbar::-webkit-scrollbar {
-  height: 8px;   
-  width: 8px;    
-}
-
-.custom-scrollbar::-webkit-scrollbar-track {
-  background: #f1f1f1;  
-}
-
-.custom-scrollbar::-webkit-scrollbar-thumb {
-  background: #a23c03;  
-  border-radius: 10px;
-}
-
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: #7a2d02;  
-}
-
-/* Firefox */
-.custom-scrollbar {
-  scrollbar-width: thin;
-  scrollbar-color: #a23c03 #f1f1f1;
+.animate-spin-slow {
+  animation: spin-slow 10s linear infinite;
 }

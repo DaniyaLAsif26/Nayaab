@@ -1,140 +1,105 @@
-import { useState, useEffect, useRef } from 'react'
-import OrangeBtn from '../btn/OrangeBtn.jsx'
-import thumbnail from '../../assets/hero-1.jpg' // 👈 replace with your image
+import { useEffect, useRef, useState } from 'react'
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
+import ThumbUpIcon from '@mui/icons-material/ThumbUp'
+import thumbnail from '../../assets/hero-1.jpg'
+import biryani from '../../assets/biryani.jpg'
+import chicken65 from '../../assets/65.jpg'
+import heart from '../../assets/heart.png'
 
-const heroBtn = {
-    name: "See Location", link: '', pin: true
-}
+const VIDEO_ID = 'dGO6I-c0pZ8'
+const CLIP_MS = 40000 // the embed stops at 40s, so restart it to loop
+
+const ChefHat = () => (
+    <svg viewBox="0 0 24 24" className="h-10 w-10 mx-auto mb-4 text-brand" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round">
+        <path d="M7 18v-4.2A4 4 0 1 1 9.5 6.3a4 4 0 0 1 5 0A4 4 0 1 1 17 13.8V18Z" />
+        <path d="M7 18h10v2.2a.8.8 0 0 1-.8.8H7.8a.8.8 0 0 1-.8-.8Z" />
+    </svg>
+)
 
 export default function HeroSection() {
-    const [isPlaying, setIsPlaying] = useState(false)
-    const [key, setKey] = useState(0)
+    const [playing, setPlaying] = useState(false)
+    const [loop, setLoop] = useState(0)
     const iframeRef = useRef(null)
-    const timerRef = useRef(null)
 
-    const sendCommand = (command) => {
+    // While playing, remount the iframe (autoplaying) every time the clip ends
+    useEffect(() => {
+        if (!playing) return
+        const t = setTimeout(() => setLoop(n => n + 1), CLIP_MS)
+        return () => clearTimeout(t)
+    }, [playing, loop])
+
+    const toggle = () => {
         iframeRef.current?.contentWindow?.postMessage(
-            JSON.stringify({ event: 'command', func: command, args: [] }),
-            '*'
+            JSON.stringify({ event: 'command', func: playing ? 'pauseVideo' : 'playVideo', args: [] }), '*'
         )
+        setPlaying(p => !p)
     }
 
-    const handleToggle = () => {
-        if (isPlaying) {
-            sendCommand('pauseVideo')
-            clearTimeout(timerRef.current)
-        } else {
-            sendCommand('playVideo')
-            timerRef.current = setTimeout(() => {
-                setKey(prev => prev + 1)
-            }, 40000)
-        }
-        setIsPlaying(prev => !prev)
-    }
-
-    useEffect(() => {
-        return () => clearTimeout(timerRef.current)
-    }, [])
-
-    useEffect(() => {
-        if (key > 0) {
-            setTimeout(() => sendCommand('playVideo'), 1000)
-            timerRef.current = setTimeout(() => {
-                setKey(prev => prev + 1)
-            }, 40000)
-        }
-    }, [key])
+    const label = playing ? 'NOW PLAYING • NOW PLAYING •' : 'WATCH THE FILM • WATCH THE FILM •'
 
     return (
-        <div className="flex justify-center items-center px-2 pt-23 flex-col pb-15">
-            <h1 className="font-2 font-bold text-[3.25rem] max-w-[50%] text-center leading-[1.05] max-[785px]:max-w-[70%] max-[570px]:max-w-[90%] max-[700px]:text-[3rem] max-[500px]:text-[2.69rem]">
-                Savor the taste of Perfection
-            </h1>
-            <p className="font-semibold text-[1.15rem] pt-3 text-center px-4 font-3 pb-7 -translate-y-1.5 max-[700px]:text-[1.05rem] max-[500px]:text-[1rem]">
-                with specially curated menus for breakfast, lunch & dinner.
-            </p>
-            {/* <div className="mt-3 mb-7">
-                <OrangeBtn data={heroBtn} />
-            </div> */}
-
-            <div className="h-full w-full pt-6 pb-11 flex flex-col justify-start items-center mb-100 max-[860px]:mb-85 max-[560px]:mb-59 relative">
-                <div className="absolute top-0 h-117 w-[80%] m-auto z-20 flex justify-center items-center max-[860px]:h-100 max-[560px]:h-80">
-
-                    <div className="h-full w-full relative bg-black z-20 flex justify-center items-center overflow-hidden rounded-4xl">
-
-                        <iframe
-                            key={key}
-                            ref={iframeRef}
-                            width="100%"
-                            height="100%"
-                            src="https://www.youtube.com/embed/dGO6I-c0pZ8?si=S6oaZ06vIgUlW-7U&controls=0&showinfo=0&rel=0&modestbranding=1&iv_load_policy=3&mute=1&start=0&end=40&enablejsapi=1"
-                            title="YouTube video player"
-                            frameBorder="0"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                            referrerPolicy="strict-origin-when-cross-origin"
-                            allowFullScreen
-                        />
-
-                        {/* Custom thumbnail — hides once playing */}
-                        <div
-                            className="absolute inset-0 w-full h-full transition-opacity duration-700"
-                            style={{ opacity: isPlaying ? 0 : 1, pointerEvents: isPlaying ? 'none' : 'auto' }}
-                        >
-                            <img
-                                src={thumbnail}
-                                alt="video preview"
-                                className="w-full h-full object-cover"
-                            />
-                            {/* dark overlay on thumbnail */}
-                            <div className="absolute inset-0 bg-black/30" />
-                        </div>
-
-                    </div>
-
-                    {/* Play/Pause Button */}
-                    <div
-                        onClick={handleToggle}
-                        className="absolute -bottom-1.5 -left-3 z-30 h-23 w-23 rounded-full cursor-pointer group bg-[#fff5df] max-[850px]:h-19 max-[850px]:w-19 max-[550px]:h-15 max-[550px]:w-15"
-                    >
-                        <svg
-                            viewBox="0 0 100 100"
-                            className="w-full h-full absolute inset-0"
-                            style={{ animation: 'spinSlow 8s linear infinite' }}
-                        >
-                            <defs>
-                                <path id="circle" d="M 50,50 m -37,0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" />
-                            </defs>
-                            <text fill="#1a1a1a" fontSize="10.5" letterSpacing="3">
-                                <textPath href="#circle">
-                                    {isPlaying ? 'NOW PLAYING • NOW PLAYING •' : 'WATCH THE FILM • WATCH THE FILM •'}
-                                </textPath>
-                            </text>
-                        </svg>
-
-                        <div className="absolute inset-0 flex items-center justify-center">
-                            <div className="w-9 h-9 rounded-full bg-[#1a1a1a] flex items-center justify-center group-hover:bg-orange-500 transition-colors duration-300">
-                                {isPlaying ? (
-                                    <svg className="w-4 h-4 fill-white" viewBox="0 0 24 24">
-                                        <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
-                                    </svg>
-                                ) : (
-                                    <svg className="w-4 h-4 fill-white ml-0.5" viewBox="0 0 24 24">
-                                        <path d="M8 5v14l11-7z" />
-                                    </svg>
-                                )}
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
+        <section className="relative px-4 pt-10 pb-16 sm:pt-14">
+            {/* Floating side photos */}
+            <div className="hidden lg:block absolute left-0 top-24 w-36 xl:w-44 -rotate-6">
+                <img src={biryani} alt="" className="aspect-square w-full rounded-2xl border-2 border-white object-cover shadow-lg" />
+                <span className="absolute -bottom-3 -right-3 grid h-11 w-11 place-items-center rounded-full bg-purple-600 text-amber-300 ring-4 ring-cream">
+                    <ThumbUpIcon fontSize="small" />
+                </span>
+            </div>
+            <div className="hidden lg:block absolute right-0 top-28 w-36 xl:w-44 rotate-6">
+                <img src={chicken65} alt="" className="aspect-square w-full rounded-2xl border-2 border-white object-cover shadow-lg" />
+                <img src={heart} alt="" className="absolute -top-6 -left-6 w-14" />
             </div>
 
-            <style>{`
-                @keyframes spinSlow {
-                    from { transform: rotate(0deg); }
-                    to { transform: rotate(360deg); }
-                }
-            `}</style>
-        </div>
+            <div className="text-center">
+                <ChefHat />
+                <h1 className="mx-auto max-w-2xl font-display font-bold text-5xl leading-[1.05] sm:text-6xl lg:text-7xl">
+                    Savor the Taste of Perfection.
+                </h1>
+                <p className="section-text text-base sm:text-lg">
+                    with specially curated menus for breakfast, lunch &amp; dinner.
+                </p>
+                <a href="#order" className="btn bg-brand mt-8">
+                    Order Now <ArrowForwardIcon sx={{ fontSize: 18 }} />
+                </a>
+            </div>
+
+            <div className="relative mx-auto mt-12 aspect-[4/3] max-w-6xl overflow-hidden rounded-3xl border border-ink bg-ink sm:aspect-video">
+                <iframe
+                    key={loop}
+                    ref={iframeRef}
+                    className="absolute inset-0 h-full w-full"
+                    src={`https://www.youtube.com/embed/${VIDEO_ID}?controls=0&rel=0&modestbranding=1&iv_load_policy=3&mute=1&playsinline=1&end=40&enablejsapi=1${loop ? '&autoplay=1' : ''}`}
+                    title="Nayaab Hotel film"
+                    allow="autoplay; encrypted-media; picture-in-picture"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                />
+
+                {/* Custom thumbnail, fades out once playing */}
+                <img
+                    src={thumbnail}
+                    alt="Nayaab Hotel"
+                    className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${playing ? 'opacity-0 pointer-events-none' : ''}`}
+                />
+
+                <button
+                    onClick={toggle}
+                    aria-label={playing ? 'Pause video' : 'Play video'}
+                    className={`group absolute z-10 h-24 w-24 rounded-full bg-white shadow-lg transition-all duration-500 cursor-pointer sm:h-28 sm:w-28 ${playing ? 'bottom-4 left-4 scale-75 origin-bottom-left' : 'left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2'}`}
+                >
+                    <svg viewBox="0 0 100 100" className="absolute inset-0 animate-spin-slow">
+                        <path id="hero-circle" d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0" fill="none" />
+                        <text className="fill-ink font-display text-[9.5px] font-semibold tracking-[3px]">
+                            <textPath href="#hero-circle">{label}</textPath>
+                        </text>
+                    </svg>
+                    <span className="absolute inset-0 m-auto grid h-10 w-10 place-items-center rounded-full bg-ink text-white transition-colors group-hover:bg-brand">
+                        <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current">
+                            <path d={playing ? 'M6 19h4V5H6v14zm8-14v14h4V5h-4z' : 'M8 5v14l11-7z'} />
+                        </svg>
+                    </span>
+                </button>
+            </div>
+        </section>
     )
 }

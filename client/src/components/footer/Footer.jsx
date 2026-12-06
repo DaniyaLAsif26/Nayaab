@@ -1,75 +1,72 @@
-import FooterBox from "./FooterBox"
-import logo from '../../assets/gold.png'
-import FooterNavigation from "./FooterNavigation";
-import FooterEnd from "./FooterEnd";
+import InstagramIcon from '@mui/icons-material/Instagram'
+import FacebookIcon from '@mui/icons-material/Facebook'
+import YouTubeIcon from '@mui/icons-material/YouTube'
+import PhoneIcon from '@mui/icons-material/Phone'
+import AccessTimeIcon from '@mui/icons-material/AccessTime'
+import logo from '../../assets/red.png'
+import FooterNavigation from "./FooterNavigation"
+import FooterEnd from "./FooterEnd"
 
-import InstagramIcon from '@mui/icons-material/Instagram';
-import FacebookIcon from '@mui/icons-material/Facebook';
-import YouTubeIcon from '@mui/icons-material/YouTube';
+const INSTAGRAM = 'https://www.instagram.com/hotel_nayaab/'
+
+const quickLinks = ['Home', 'About Us', 'Contact Us', 'Location', 'Menu', 'Gallery', 'Blogs']
+const otherLinks = ['Feedback', 'Privacy Policy', 'Terms and Conditions', 'Refund Policy']
+
+const contact = [
+    { icon: <PhoneIcon fontSize="small" />, text: '7382049545', href: 'tel:7382049545' },
+    { icon: <AccessTimeIcon fontSize="small" />, text: 'Open 5AM - 11PM' },
+    { icon: <InstagramIcon fontSize="small" />, text: '@hotel_nayaab', href: INSTAGRAM },
+]
+
+const socials = [
+    { icon: <InstagramIcon />, label: 'Instagram', href: INSTAGRAM },
+    { icon: <FacebookIcon />, label: 'Facebook', href: '#' },
+    { icon: <YouTubeIcon />, label: 'YouTube', href: '#' },
+]
+
+const Circle = ({ children }) => (
+    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-ink text-white">{children}</span>
+)
 
 export default function Footer() {
-
-    const footerBox = [
-        { head: "Call Us On:", bio: "7382049545" },
-        { head: "Open Hours:", bio: "5AM - 11PM" },
-        { head: "Instagram", bio: "hotel_nayaab", link: "https://www.instagram.com/hotel_nayaab/" },
-    ]
-
-    const links = [
-        { name: 'Home', link: '' },
-        { name: 'About Us', link: '' },
-        { name: 'Contact Us', link: '' },
-        { name: 'Location', link: '' },
-        { name: 'Menu', link: '' },
-        { name: 'Gallery', link: '' },
-        { name: 'Blogs', link: '' },
-    ]
-    const others = [
-        { name: 'Feedback', link: '' },
-        { name: 'Privacy Policy', link: '' },
-        { name: 'Terms and Conditions', link: '' },
-        { name: 'Refund Policy', link: '' },
-    ]
-
-    const policies = [
-        {}
-    ]
-
     return (
-        <div className="bg-black max-h-500 pt-17 px-23 max-[1200px]:px-15 max-[800px]:px-11 max-[780px]:px-17 max-[780px]:pt-0 max-[410px]:px-11">
-            <FooterBox data={footerBox} />
-            <div className=" pt-19 text-white grid grid-cols-[auto_auto_auto_auto] pb-30 border-b-2 border-gray-500 max-[1100px]:grid-cols-[auto_auto_auto] max-[780px]:grid-cols-1 max-[780px]:gap-15">
-                <div className="max-w-70 max-[780px]:max-w-[90%]">
-                    <div className="">
-                        <img src={logo} className="h-11 object-contain" />
-                    </div>
-                    <p className="pt-5 text-[1.05rem] text-gray-300 font-5">Where Flavor Meets Tradition
-                        Serving Authentic Hyderabadi Cuisine
-                        Every Bite, A Timeless Experience</p>
-                    <div className="flex justify-start items-center gap-3 py-4">
-                        <div className="bg-[#1d1d1d] w-max p-3 rounded-full">
-                            <InstagramIcon style={{ color: "red", fontSize: '1.75rem' }} onClick={() => "https://www.instagram.com/hotel_nayaab/" && window.open("https://www.instagram.com/hotel_nayaab/", "_blank")}/>
-                        </div>
-                        <div className="bg-[#1d1d1d] w-max p-3 rounded-full">
-                            <FacebookIcon style={{ color: "red", fontSize: '1.75rem' }} />
-                        </div>
-                        <div className="bg-[#1d1d1d] w-max p-3 rounded-full">
-                            <YouTubeIcon style={{ color: "red", fontSize: '1.75rem' }} />
-                        </div>
+        <footer id="contact" className="px-4 pt-6">
+            <div className="mx-auto grid max-w-6xl gap-10 pb-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
+                <div>
+                    <img src={logo} alt="Nayaab Hotel" className="h-10" />
+                    <p className="mt-4 max-w-xs text-ink/80">Where Flavor Meets Tradition. Serving Authentic Hyderabadi Cuisine — Every Bite, A Timeless Experience.</p>
+                    <div className="mt-5 flex gap-3">
+                        {socials.map(s => (
+                            <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="hover:opacity-80">
+                                <Circle>{s.icon}</Circle>
+                            </a>
+                        ))}
                     </div>
                 </div>
-                <FooterNavigation head={"Quick Links"} links={links} />
-                <FooterNavigation head={"Other Links"} links={others} />
-                <div className="text-white flex flex-col justify-start max-[1100px]:pt-7">
-                    <h3 className="text-[1.75rem] font-semibold mb-6 font-2">Subscribe for updates</h3>
-                    <input type="text" placeholder="Enter Email" className="bg-white h-10 w-60 text-black px-4 mb-4 max-[320px]:w-40" />
-                    <button class="bg-red-950 text-red-400 border border-red-400 border-b-4 font-medium overflow-hidden relative px-4 py-2 rounded-md hover:brightness-150 hover:border-t-4 hover:border-b active:opacity-75 outline-none duration-300 group max-w-30">
-                    <span class="bg-red-400 shadow-red-400 absolute -top-[150%] left-0 inline-flex w-80 h-1.25 rounded-md opacity-50 group-hover:top-[150%] duration-500 shadow-[0_0_10px_10px_rgba(0,0,0,0.3)]"></span>
-                    Subscribe
-                </button>
+
+                <FooterNavigation head="Quick Links" links={quickLinks} />
+                <FooterNavigation head="Other Links" links={otherLinks} />
+
+                <div>
+                    <h3 className="font-display text-xl font-semibold">Contact</h3>
+                    <ul className="mt-5 space-y-4">
+                        {contact.map(c => (
+                            <li key={c.text}>
+                                <a href={c.href} target={c.href?.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" className="flex items-center gap-3 hover:text-brand">
+                                    <Circle>{c.icon}</Circle>{c.text}
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+
+                    <h3 className="mt-8 font-display text-xl font-semibold">Subscribe for updates</h3>
+                    <form onSubmit={e => e.preventDefault()} className="mt-4 flex rounded-full border border-ink bg-white p-1">
+                        <input type="email" placeholder="Enter Email" className="min-w-0 flex-1 bg-transparent px-4 text-sm outline-none" />
+                        <button className="rounded-full bg-ink px-4 py-2 text-sm font-medium text-white hover:bg-brand cursor-pointer">Subscribe</button>
+                    </form>
                 </div>
             </div>
-            <FooterEnd/>
-        </div>
+            <FooterEnd />
+        </footer>
     )
 }

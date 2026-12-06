@@ -1,43 +1,58 @@
-import logo from '../../assets/red.png';
+import { useState } from 'react';
 import MenuIcon from '@mui/icons-material/Menu';
 import RestaurantIcon from '@mui/icons-material/Restaurant';
-import { useState } from 'react';
+import LocationOnIcon from '@mui/icons-material/LocationOn';
+import RestaurantMenuIcon from '@mui/icons-material/RestaurantMenu';
+import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
+import CollectionsIcon from '@mui/icons-material/Collections';
+import PhoneOutlinedIcon from '@mui/icons-material/PhoneOutlined';
+import ArticleOutlinedIcon from '@mui/icons-material/ArticleOutlined';
+import RateReviewOutlinedIcon from '@mui/icons-material/RateReviewOutlined';
+import logo from '../../assets/red.png';
 import SideBar from '../sideBar/SideBar';
+
+const MAPS_URL = 'https://www.google.com/maps/search/?api=1&query=Hotel+Nayaab+Charminar+Hyderabad';
+
+const links = [
+  { label: 'Menu', href: '#menu', icon: <RestaurantMenuIcon fontSize="small" /> },
+  { label: 'About Us', href: '#about', icon: <InfoOutlinedIcon fontSize="small" /> },
+  { label: 'Gallery', href: '#', icon: <CollectionsIcon fontSize="small" /> },
+  { label: 'Contact Us', href: '#contact', icon: <PhoneOutlinedIcon fontSize="small" /> },
+  { label: 'Blogs', href: '#blogs', icon: <ArticleOutlinedIcon fontSize="small" /> },
+  { label: 'Feedback', href: '#reviews', icon: <RateReviewOutlinedIcon fontSize="small" /> },
+];
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
     <>
-      <nav className="w-full bg-[#fff5df] flex items-center justify-center py-2 border-b-2 border-b-gray-500 fixed top-0 left-0 right-0 z-30 font-semibold text-[1.1rem] max-[890px]:text-[1rem] max-[890px]:justify-between max-[890px]:px-9 max-[600px]:px-7 max-[500px]:px-3">
-        <div className="flex justify-between items-center min-w-70 max-[860px]:hidden">
-          <div>Menu</div>
-          <div>About Us</div>
-          <div>Gallery</div>
-        </div>
+      <header className="sticky top-0 z-30 bg-cream/90 backdrop-blur px-3 py-3 sm:px-6">
+        <nav className="mx-auto flex max-w-6xl items-center justify-between rounded-full border border-ink/10 bg-cream py-2 pl-4 pr-2 sm:pl-6">
+          <a href="/"><img src={logo} alt="Nayaab Hotel" className="h-8 sm:h-9" /></a>
 
-        <div className="px-12 cursor-pointer max-[890px]:px-0">
-          <a href="/"><img src={logo} alt="" className="h-12 max-[840px]:h-10 max-[400px]:h-9" /></a>
-        </div>
+          <ul className="hidden lg:flex items-center gap-7 font-display font-medium">
+            {links.map(({ label, href }) => (
+              <li key={label}><a href={href} className="hover:text-brand transition-colors">{label}</a></li>
+            ))}
+          </ul>
 
-        <div className="flex justify-between items-center min-w-70 max-[860px]:hidden">
-          <div>Contact Us</div>
-          <div>Blogs</div>
-          <div>Feedback</div>
-        </div>
-
-        {/* Mobile controls */}
-        <div className="hidden flex-row gap-3 justify-center items-center max-[860px]:flex">
-          <div className="cursor-pointer p-1.5 bg-red-500 rounded-full">
-            <RestaurantIcon className="text-[1rem] text-white" />
+          <div className="flex items-center gap-2">
+            <a href="#order" aria-label="Order online" className="grid h-10 w-10 place-items-center rounded-full border border-ink hover:bg-ink hover:text-white transition-colors">
+              <RestaurantIcon fontSize="small" />
+            </a>
+            <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-ink px-5 py-2.5 font-display text-sm font-medium text-white hover:bg-brand transition-colors">
+              See Location <LocationOnIcon sx={{ fontSize: 18 }} />
+            </a>
+            <button onClick={() => setOpen(true)} aria-label="Open menu" className="lg:hidden grid h-10 w-10 place-items-center rounded-full bg-brand text-white cursor-pointer">
+              <MenuIcon />
+            </button>
           </div>
-          <button onClick={() => setOpen(true)} className="p-0 bg-transparent border-none cursor-pointer">
-            <MenuIcon style={{ fontSize: '2.5rem', color: 'red' }} />
-          </button>
-        </div>
-      </nav>
+        </nav>
+      </header>
 
-      <SideBar open={open} setOpen={setOpen} />
+      {/* Kept outside the header: its backdrop-blur would trap fixed children */}
+      <SideBar open={open} setOpen={setOpen} links={links} mapsUrl={MAPS_URL} />
     </>
   );
 }
