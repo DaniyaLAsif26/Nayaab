@@ -10,10 +10,12 @@ const reviews = Array.from({ length: 7 }, () => ({
 
 export default function Reviews() {
     return (
-        <section id="reviews" className="py-16">
-            <img src={heart} alt="" className="mx-auto h-24 w-24" />
-            <h2 className="section-title mt-2 px-4">What Our Guests Say</h2>
-            <p className="section-text">Loved for its authentic taste and quick service, Nayaab Hotel continues to win hearts with every visit. Here’s what our customers have to say.</p>
+        <section id="reviews" className="section px-0">
+            <div className="px-4">
+                <img src={heart} alt="" className="mx-auto h-20 w-20 sm:h-24 sm:w-24" />
+                <h2 className="section-title mt-2">What Our Guests Say</h2>
+                <p className="section-text">Loved for its authentic taste and quick service, Nayaab Hotel continues to win hearts with every visit. Here’s what our customers have to say.</p>
+            </div>
             <ReviewCard data={reviews} />
         </section>
     )

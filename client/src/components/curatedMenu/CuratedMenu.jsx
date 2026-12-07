@@ -36,24 +36,24 @@ export default function CuratedMenu() {
     }, [selected])
 
     return (
-        <section id="menu" className="px-4 py-16">
-            <img src={biryaniIcon} alt="" className="mx-auto h-24 sm:h-28" />
+        <section id="menu" className="section">
+            <img src={biryaniIcon} alt="" className="mx-auto h-20 sm:h-28" />
             <h2 className="section-title mt-2">Our Curated Menu</h2>
             <p className="section-text">At Nayaab Hotel, our curated Hyderabadi menu celebrates authentic flavors and rich traditions, served from breakfast to dinner.</p>
 
-            <div className="mx-auto mt-6 flex w-fit gap-2 rounded-full bg-[#fde7c8] p-1.5 font-display">
+            <div className="mx-auto mt-5 flex w-fit gap-1.5 rounded-full bg-[#fde7c8] p-1.5 font-display text-sm sm:mt-6 sm:gap-2 sm:text-base">
                 {Object.keys(menu).map(item => (
                     <button
                         key={item}
                         onClick={() => setSelected(item)}
-                        className={`rounded-full border border-ink px-4 py-2 sm:px-6 transition-colors cursor-pointer ${selected === item ? 'bg-ink text-white' : 'bg-white hover:bg-ink/5'}`}
+                        className={`rounded-full border border-ink px-4 py-1.5 sm:px-6 sm:py-2 transition-colors cursor-pointer ${selected === item ? 'bg-ink text-white' : 'bg-white hover:bg-ink/5'}`}
                     >
                         {item}
                     </button>
                 ))}
             </div>
 
-            <MenuCard data={menu[selected]} />
+            <MenuCard key={selected} data={menu[selected]} />
         </section>
     )
 }

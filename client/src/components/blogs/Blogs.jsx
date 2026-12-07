@@ -12,11 +12,11 @@ const blogs = [
 
 export default function Blogs() {
     return (
-        <section id="blogs" className="px-4 py-16">
+        <section id="blogs" className="section">
             <div className="mx-auto max-w-6xl">
-                <div className="flex flex-wrap items-end justify-between gap-4">
+                <div className="flex flex-wrap items-center justify-between gap-3">
                     <h2 className="section-title text-left">Latest Blogs</h2>
-                    <a href="#" className="btn bg-ink [--btn-shadow:#000]">
+                    <a href="#" className="btn shrink-0 bg-ink px-4 py-2 text-sm [--btn-shadow:#000] sm:px-6 sm:py-3 sm:text-base">
                         All Blogs <ArrowForwardIcon sx={{ fontSize: 18 }} />
                     </a>
                 </div>

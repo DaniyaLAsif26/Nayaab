@@ -9,17 +9,17 @@ const themes = [
 
 export default function MenuCard({ data }) {
     return (
-        <div className="mx-auto mt-10 grid max-w-6xl gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="carousel mt-6 sm:mt-10">
             {data.map((item, i) => {
                 const theme = themes[i % themes.length]
                 return (
                     <article key={item.dish} className={`flex flex-col overflow-hidden rounded-2xl border border-ink/70 ${theme.card}`}>
                         <img src={item.img} alt={item.dish} className="aspect-[4/3] w-full object-cover border-b border-ink/70" />
-                        <div className="flex-1 px-5 pt-4 pb-5">
-                            <h3 className="font-display text-xl font-medium">{item.dish}</h3>
+                        <div className="flex-1 px-4 pt-3 pb-4 sm:px-5 sm:pt-4 sm:pb-5">
+                            <h3 className="font-display text-lg font-medium sm:text-xl">{item.dish}</h3>
                             <p className="mt-2 text-sm text-ink/80">{item.bio}</p>
                         </div>
-                        <div className="border-t border-ink/70 p-4 pb-5">
+                        <div className="border-t border-ink/70 p-3 pb-4 sm:p-4 sm:pb-5">
                             <a href="#order" className={`btn w-full ${theme.btn}`}>
                                 Order Now <ArrowForwardIcon sx={{ fontSize: 18 }} />
                             </a>

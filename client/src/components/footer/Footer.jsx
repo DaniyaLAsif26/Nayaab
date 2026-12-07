@@ -25,17 +25,17 @@ const socials = [
 ]
 
 const Circle = ({ children }) => (
-    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-ink text-white">{children}</span>
+    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-ink text-white sm:h-10 sm:w-10">{children}</span>
 )
 
 export default function Footer() {
     return (
-        <footer id="contact" className="px-4 pt-6">
-            <div className="mx-auto grid max-w-6xl gap-10 pb-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
-                <div>
-                    <img src={logo} alt="Nayaab Hotel" className="h-10" />
-                    <p className="mt-4 max-w-xs text-ink/80">Where Flavor Meets Tradition. Serving Authentic Hyderabadi Cuisine — Every Bite, A Timeless Experience.</p>
-                    <div className="mt-5 flex gap-3">
+        <footer id="contact" className="px-4 pt-6 sm:pt-8">
+            <div className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-8 pb-10 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr] lg:gap-10">
+                <div className="col-span-2 sm:col-span-1">
+                    <img src={logo} alt="Nayaab Hotel" className="h-9 sm:h-10" />
+                    <p className="mt-3 max-w-xs text-sm text-ink/80 sm:mt-4 sm:text-base">Where Flavor Meets Tradition. Serving Authentic Hyderabadi Cuisine — Every Bite, A Timeless Experience.</p>
+                    <div className="mt-4 flex gap-3 sm:mt-5">
                         {socials.map(s => (
                             <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="hover:opacity-80">
                                 <Circle>{s.icon}</Circle>
@@ -47,9 +47,9 @@ export default function Footer() {
                 <FooterNavigation head="Quick Links" links={quickLinks} />
                 <FooterNavigation head="Other Links" links={otherLinks} />
 
-                <div>
-                    <h3 className="font-display text-xl font-semibold">Contact</h3>
-                    <ul className="mt-5 space-y-4">
+                <div className="col-span-2 sm:col-span-1">
+                    <h3 className="font-display text-lg font-semibold sm:text-xl">Contact</h3>
+                    <ul className="mt-4 space-y-3 text-sm sm:mt-5 sm:space-y-4 sm:text-base">
                         {contact.map(c => (
                             <li key={c.text}>
                                 <a href={c.href} target={c.href?.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" className="flex items-center gap-3 hover:text-brand">
@@ -59,8 +59,8 @@ export default function Footer() {
                         ))}
                     </ul>
 
-                    <h3 className="mt-8 font-display text-xl font-semibold">Subscribe for updates</h3>
-                    <form onSubmit={e => e.preventDefault()} className="mt-4 flex rounded-full border border-ink bg-white p-1">
+                    <h3 className="mt-6 font-display text-lg font-semibold sm:mt-8 sm:text-xl">Subscribe for updates</h3>
+                    <form onSubmit={e => e.preventDefault()} className="mt-3 flex max-w-sm rounded-full border border-ink bg-white p-1 sm:mt-4">
                         <input type="email" placeholder="Enter Email" className="min-w-0 flex-1 bg-transparent px-4 text-sm outline-none" />
                         <button className="rounded-full bg-ink px-4 py-2 text-sm font-medium text-white hover:bg-brand cursor-pointer">Subscribe</button>
                     </form>

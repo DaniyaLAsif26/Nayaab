@@ -35,12 +35,30 @@
     box-shadow: 0 2px 0 var(--btn-shadow, var(--color-brand-dark));
   }
 
+  .section {
+    @apply px-4 py-8 sm:py-12 lg:py-14;
+  }
+
   .section-title {
-    @apply font-display font-bold text-4xl sm:text-5xl text-center;
+    @apply font-display font-bold text-[2rem] leading-tight sm:text-4xl lg:text-5xl text-center;
   }
 
   .section-text {
-    @apply max-w-2xl mx-auto text-center text-sm sm:text-base text-ink/80 mt-3 px-4;
+    @apply max-w-2xl mx-auto text-center text-sm sm:text-base text-ink/80 mt-2 sm:mt-3;
+  }
+
+  /* Swipeable row on phones/tablets, 3-column grid on desktop */
+  .carousel {
+    @apply -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-3 lg:mx-auto lg:grid lg:max-w-6xl lg:grid-cols-3 lg:gap-6 lg:overflow-visible lg:px-0;
+    scrollbar-width: none;
+  }
+
+  .carousel::-webkit-scrollbar {
+    display: none;
+  }
+
+  .carousel > * {
+    @apply w-[82%] max-w-sm shrink-0 snap-center sm:w-[46%] lg:w-auto lg:max-w-none;
   }
 }
 

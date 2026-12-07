@@ -14,10 +14,12 @@ const reasons = [
 
 export default function WhyUs() {
     return (
-        <section id="about" className="py-16">
-            <h2 className="section-title px-4">Why Dine with Us?</h2>
-            <p className="section-text">Hotel Nayaab is a famous Old City spot known for authentic Hyderabadi food and its iconic breakfast culture near Charminar.</p>
-            <div className="mx-auto mt-10 flex max-w-7xl flex-col gap-6 bg-[#ffeef3] px-4 py-10 sm:rounded-[2.5rem] sm:py-14">
+        <section id="about" className="section px-0">
+            <div className="px-4">
+                <h2 className="section-title">Why Dine with Us?</h2>
+                <p className="section-text">Hotel Nayaab is a famous Old City spot known for authentic Hyderabadi food and its iconic breakfast culture near Charminar.</p>
+            </div>
+            <div className="mx-auto mt-6 flex max-w-7xl flex-col gap-4 bg-[#ffeef3] px-4 py-6 sm:mt-10 sm:gap-6 sm:rounded-[2.5rem] sm:px-6 sm:py-14">
                 {reasons.map(item => <UsCard key={item.head} {...item} />)}
             </div>
         </section>
